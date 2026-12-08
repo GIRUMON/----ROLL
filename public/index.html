@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111316">
+  <title>万物皆可 Roll · Everything is Loot</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><strong>万物皆可<span> Roll</span></strong><small>EVERYTHING IS LOOT</small></div></div>
+      <div class="top-actions">
+        <button id="atlas-button" class="quiet">◇ 配方图鉴 <span id="atlas-count">0</span></button>
+        <button id="sound-button" class="quiet" aria-pressed="false">♪ 声音关闭</button>
+      </div>
+    </div>
+  </header>
+  <main id="app" class="shell"></main>
+  <div id="notice" class="notice" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="atlas">
+    <div class="dialog-heading"><div><div class="kicker">RECIPE JOURNAL</div><h2>配方图鉴</h2></div><form method="dialog"><button class="quiet" aria-label="关闭图鉴">✕</button></form></div>
+    <div id="atlas-content"></div>
+  </dialog>
+</body>
+</html>
