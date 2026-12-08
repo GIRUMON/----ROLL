@@ -57,7 +57,7 @@ h2 { font-size: 1.18rem; }
 .panel-head { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 10px; }
 .panel-head p, .count, .muted { color: var(--muted); font-size: .79rem; }
 .count { white-space: nowrap; }
-.field { position: relative; width: min(100%, 690px); margin: auto; container-type: inline-size; touch-action: none; isolation: isolate; }
+.field { position: relative; width: min(100%, 600px); margin: auto; container-type: inline-size; touch-action: none; isolation: isolate; }
 .field-mat, .field-mat::after, .pieces { position: absolute; inset: 0; }
 .field-mat { clip-path: var(--polygon); background: #579487; box-shadow: inset 0 0 36px #a7e1ca3b; }
 .field-mat::after { content: ""; clip-path: var(--polygon); inset: 3px; background:
@@ -70,10 +70,10 @@ h2 { font-size: 1.18rem; }
 .purple { --rarity: #d9b6ff; --tone: #4a395e; }
 .gold { --rarity: #ffd58b; --tone: #5b4529; }
 .red { --rarity: #ffaaa1; --tone: #672f32; }
-.piece { position: absolute; display: grid; place-content: center; justify-items: center; gap: 1px; margin: 0; padding: 0; border: 1px solid var(--rarity); border-radius: 6px; background: radial-gradient(ellipse at top, var(--tone), #203033); color: var(--ink); overflow: hidden; box-shadow: 0 0 0 1px #111b19, inset 0 0 12px #0004; cursor: grab; user-select: none; touch-action: none; }
+.piece { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; container-type: size; gap: 1px; margin: 0; padding: 0; border: 1px solid var(--rarity); border-radius: 6px; background: radial-gradient(ellipse at top, var(--tone), #203033); color: var(--ink); overflow: hidden; box-shadow: 0 0 0 1px #111b19, inset 0 0 12px #0004; cursor: grab; user-select: none; touch-action: none; }
 .piece img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
-.piece .item-icon { font-size: clamp(.78rem, 5cqw, 2.2rem); line-height: 1; pointer-events: none; }
-.piece-name { position: relative; font-size: clamp(.47rem, 1.65cqw, .79rem); line-height: 1.05; white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis; background: #131d1ed6; padding: 1px 3px; border-radius: 2px; pointer-events: none; }
+.piece .item-icon { font-size: clamp(.65rem, min(38cqh, 45cqw), 2rem); line-height: 1; pointer-events: none; }
+.piece-name { position: relative; font-size: clamp(.48rem, 32cqh, .76rem); line-height: 1.05; white-space: nowrap; max-width: 92%; overflow: hidden; text-overflow: ellipsis; background: #131d1ed6; padding: 1px 3px; border-radius: 2px; pointer-events: none; }
 .piece.selected, .piece.firing { z-index: 2; outline: 2px solid #ffdaa2; outline-offset: 1px; }
 .piece.firing { box-shadow: 0 0 19px #ffd78f; filter: brightness(1.24); }
 .piece.drag-source { opacity: .25; }
