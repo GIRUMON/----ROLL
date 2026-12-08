@@ -1,13 +1,12 @@
+
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
 const files = new Map([
   ['/', ['index.html', 'text/html']],
   ['/style.css', ['style.css', 'text/css']],
-  ['/app.js', ['app.js', 'text/javascript']],
-  ['/rules.js', ['rules.js', 'text/javascript']],
-  ['/data.js', ['data.js', 'text/javascript']],
-  ['/battle.js', ['battle.js', 'text/javascript']],
+  ...['app', 'data', 'rules', 'geometry', 'inventory', 'photo', 'storage'].map((name) =>
+    ['/' + name + '.js', [name + '.js', 'text/javascript']]),
 ]);
 const port = Number(process.env.PORT ?? 4173);
 createServer(async (request, response) => {

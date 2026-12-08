@@ -1,28 +1,67 @@
+
 <!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111316">
-  <title>万物皆可 Roll · Everything is Loot</title>
+  <meta name="theme-color" content="#14191c">
+  <title>万物皆可 Roll · V3</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <header class="topbar">
+  <header class="top">
     <div class="top-inner">
       <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><strong>万物皆可<span> Roll</span></strong><small>EVERYTHING IS LOOT</small></div></div>
-      <div class="top-actions">
-        <button id="atlas-button" class="quiet">◇ 配方图鉴 <span id="atlas-count">0</span></button>
-        <button id="sound-button" class="quiet" aria-pressed="false">♪ 声音关闭</button>
-      </div>
+      <div class="header-actions"><button id="journal-open" class="quiet">◇ 秘密图鉴 <span id="journal-count"></span></button><button id="photo-open" class="primary">＋ 照片鉴定</button></div>
     </div>
   </header>
-  <main id="app" class="shell"></main>
-  <div id="notice" class="notice" aria-live="polite" aria-atomic="true"></div>
-  <dialog id="atlas">
-    <div class="dialog-heading"><div><div class="kicker">RECIPE JOURNAL</div><h2>配方图鉴</h2></div><form method="dialog"><button class="quiet" aria-label="关闭图鉴">✕</button></form></div>
-    <div id="atlas-content"></div>
+  <main class="shell">
+    <section class="hero">
+      <div><p class="kicker">TABLETOP ARCADE / V3.0</p><h1>万物上场<span>。</span></h1><p>把物品摆进场地。基础分 <strong>×</strong> 最终倍率，就是你的得分。</p></div>
+      <div class="champion"><div class="kicker">当前擂主</div><div id="champion"></div></div>
+    </section>
+    <div class="mode-bar">
+      <div class="segmented" aria-label="游戏模式">
+        <button data-mode="preset" aria-pressed="true">模拟构筑</button>
+        <button data-mode="photo" aria-pressed="false">真实照片</button>
+      </div>
+      <div class="mode-actions"><label>队伍 <input id="owner" maxlength="24" value="现场玩家" autocomplete="off"></label><button id="demo" class="quiet">切换示例</button><button id="clear" class="quiet">清空场地</button></div>
+    </div>
+    <div class="layout">
+      <section class="panel board-panel"><div class="panel-head"><div><h2>构筑台</h2><p>自由摆放 · 矩形近似，禁止重叠或越界</p></div><span class="count" id="board-count"></span></div>
+        <div id="field" class="field" aria-label="不规则矩形构筑场地">
+          <div id="field-mat" class="field-mat"></div><div id="pieces" class="pieces"></div>
+          <p id="field-empty" class="field-empty">拖动物品上场，或在物品库点击加入。</p>
+        </div>
+        <div id="controls" class="controls"></div>
+      </section>
+      <section class="panel score-panel" aria-label="结算">
+        <div class="panel-head"><div><h2 id="scoring-title">预计得分</h2><p id="score-note">摆放后实时计算</p></div></div>
+        <div class="equation"><div class="base"><span>基础分</span><strong id="base">0</strong></div><b>×</b><div class="mult"><span>倍率</span><strong id="multiplier">1.00</strong></div></div>
+        <div class="total"><span id="total-label">预计总分</span><strong id="total">0</strong></div>
+        <div id="effect" class="effect" aria-live="polite"></div>
+        <div id="score-actions" class="score-actions"></div>
+        <div id="build-status" class="build-status"></div>
+      </section>
+    </div>
+    <section class="panel inventory-panel"><div class="panel-head"><div><h2 id="inventory-heading">物品库</h2><p id="inventory-note"></p></div><span id="inventory-count" class="count"></span></div>
+      <div id="inventory" class="inventory"></div>
+    </section>
+  </main>
+  <dialog id="journal"><div class="dialog-head"><div><p class="kicker">RECIPE JOURNAL</p><h2>秘密图鉴</h2></div><form method="dialog"><button class="quiet" aria-label="关闭图鉴">✕</button></form></div><div id="journal-body"></div></dialog>
+  <dialog id="photo"><div class="dialog-head"><div><p class="kicker">PHOTO APPRAISAL</p><h2>照片鉴定</h2></div><form method="dialog"><button class="quiet" aria-label="关闭鉴定">✕</button></form></div>
+    <p class="muted">把物品与已知宽度的参照物拍在同一平面，尽量正上方拍摄。这里只保存裁剪图。</p>
+    <div class="photo-matches"><label>已鉴定物品<select id="photo-existing"></select></label><button type="button" id="reuse" class="secondary">复用登记结果</button></div>
+    <label class="file-label">上传 JPEG / PNG / WebP<input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp"></label>
+    <section id="photo-editor" hidden>
+      <div class="crop-tools"><label>参照物实际宽度（毫米）<input type="number" id="reference-width" min="1" max="5000" value="620" required></label>
+        <div class="segmented"><button type="button" data-mark="reference" aria-pressed="true">① 拖线标参照</button><button type="button" data-mark="crop" aria-pressed="false">② 拖框选物品</button></div></div>
+      <canvas id="photo-canvas" aria-label="用指针拖出参考长度和物品范围"></canvas><p id="crop-info" class="muted"></p>
+      <form id="appraise-form"><div id="metadata" class="metadata"></div><button type="submit" class="primary">鉴定并登记</button></form>
+    </section>
+    <div id="photo-message" class="photo-message" aria-live="polite"></div>
   </dialog>
+  <div id="notice" class="notice" role="status" hidden></div>
 </body>
 </html>
